@@ -1,0 +1,56 @@
+{% extends 'diary/base.html' %}
+
+{% block content %}
+
+<h2>My Personal Diary</h2>
+
+<a href="{% url 'add' %}" class="btn btn-primary mb-3">
+    Add New Entry
+</a>
+
+<table class="table table-bordered">
+
+    <tr>
+        <th>Title</th>
+        <th>Content</th>
+        <th>Date</th>
+        <th>Action</th>
+    </tr>
+
+    {% for diary in diaries %}
+
+    <tr>
+
+        <td>{{ diary.title }}</td>
+
+        <td>{{ diary.content }}</td>
+
+        <td>{{ diary.created_at }}</td>
+
+        <td>
+
+            <a href="{% url 'edit' diary.id %}" class="btn btn-warning btn-sm">
+                Edit
+            </a>
+
+            <a href="{% url 'delete' diary.id %}" class="btn btn-danger btn-sm">
+                Delete
+            </a>
+
+        </td>
+
+    </tr>
+
+    {% empty %}
+
+    <tr>
+
+        <td colspan="4">No diary entries found.</td>
+
+    </tr>
+
+    {% endfor %}
+
+</table>
+
+{% endblock %}
