@@ -1,0 +1,48 @@
+{% extends 'diary/base.html' %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2>Manage Interns</h2>
+    <div>
+        <a href="{% url 'intern_add' %}" class="btn btn-primary">
+            <i class="bi bi-plus-circle"></i> Add New Intern
+        </a>
+        <a href="{% url 'home' %}" class="btn btn-outline-secondary ms-2">Back to Home</a>
+    </div>
+</div>
+
+<div class="table-responsive">
+    <table class="table table-hover table-bordered shadow-sm bg-white">
+        <thead class="table-dark">
+            <tr>
+                <th>Name</th>
+                <th>Email</th>
+                <th>University</th>
+                <th>Mentor</th>
+                <th>Start Date</th>
+                <th>End Date</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for intern in interns %}
+            <tr>
+                <td class="fw-bold">{{ intern.name }}</td>
+                <td>{{ intern.email }}</td>
+                <td>{{ intern.university }}</td>
+                <td>
+                    <span class="badge bg-info text-dark">
+                        {{ intern.mentor.name|default:"None" }}
+                    </span>
+                </td>
+                <td>{{ intern.start_date }}</td>
+                <td>{{ intern.end_date }}</td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="6" class="text-center text-muted py-4">No interns found. Start by adding one!</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

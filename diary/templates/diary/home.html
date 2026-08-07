@@ -4,9 +4,17 @@
 
 <h2>My Personal Diary</h2>
 
-<a href="{% url 'add' %}" class="btn btn-primary mb-3">
-    Add New Entry
-</a>
+<div class="d-flex mb-4">
+    <a href="{% url 'add' %}" class="btn btn-primary me-2">
+        Add New Diary Entry
+    </a>
+    <a href="{% url 'intern_list' %}" class="btn btn-secondary me-2">
+        Manage Interns
+    </a>
+    <a href="{% url 'task_list' %}" class="btn btn-info text-white">
+        Manage Tasks
+    </a>
+</div>
 
 <table class="table table-bordered">
 

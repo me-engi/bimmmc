@@ -1,0 +1,50 @@
+{% extends 'diary/base.html' %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2>Manage Tasks</h2>
+    <div>
+        <a href="{% url 'task_add' %}" class="btn btn-info text-white">
+            <i class="bi bi-plus-circle"></i> Add New Task
+        </a>
+        <a href="{% url 'home' %}" class="btn btn-outline-secondary ms-2">Back to Home</a>
+    </div>
+</div>
+
+<div class="table-responsive">
+    <table class="table table-hover table-bordered shadow-sm bg-white">
+        <thead class="table-dark">
+            <tr>
+                <th>Title</th>
+                <th>Intern</th>
+                <th>Status</th>
+                <th>Due Date</th>
+                <th>Description</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for task in tasks %}
+            <tr>
+                <td class="fw-bold">{{ task.title }}</td>
+                <td>{{ task.intern.name }}</td>
+                <td>
+                    {% if task.status == 'DONE' %}
+                        <span class="badge bg-success">Done</span>
+                    {% elif task.status == 'IN_PROGRESS' %}
+                        <span class="badge bg-warning text-dark">In Progress</span>
+                    {% else %}
+                        <span class="badge bg-secondary">To Do</span>
+                    {% endif %}
+                </td>
+                <td>{{ task.due_date }}</td>
+                <td class="text-muted">{{ task.description }}</td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="5" class="text-center text-muted py-4">No tasks found. Create a new task!</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}
