@@ -167,6 +167,7 @@ def logout_view(request):
 def profile_view(request):
     return render(request, 'diary/profile.html', {'user': request.user})
 
+
 @csrf_exempt
 def api_register(request):
     if request.method == 'POST':
@@ -183,7 +184,6 @@ def api_register(request):
         except Exception as e:
             return JsonResponse({'error': str(e)}, status=400)
     return JsonResponse({'error': 'Method not allowed'}, status=405)
-
 @csrf_exempt
 def api_login(request):
     if request.method == 'POST':
